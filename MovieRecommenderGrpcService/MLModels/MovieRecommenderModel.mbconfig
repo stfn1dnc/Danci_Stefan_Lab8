@@ -1,0 +1,197 @@
+﻿{
+  "Scenario": "Recommendation",
+  "DataSource": {
+    "Version": 3,
+    "EscapeCharacter": "\"",
+    "ReadMultiLines": false,
+    "KeepDiacritics": false,
+    "KeepPunctuations": false,
+    "AllowQuoting": false,
+    "Type": "TabularFile",
+    "FilePath": "C:\\Users\\Stefan\\Downloads\\recommendation-ratings-train.csv",
+    "Delimiter": ",",
+    "DecimalMarker": ".",
+    "HasHeader": true,
+    "ColumnProperties": [
+      {
+        "ColumnName": "userId",
+        "ColumnPurpose": "Label",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "movieId",
+        "ColumnPurpose": "User",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "rating",
+        "ColumnPurpose": "Item",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "timestamp",
+        "ColumnPurpose": "Ignore",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      }
+    ]
+  },
+  "Environment": {
+    "Type": "LocalCPU",
+    "Version": 1
+  },
+  "RunHistory": {
+    "Version": 3,
+    "Type": "Result",
+    "Trials": [
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "MatrixFactorization",
+        "Score": -3.5408659257501673,
+        "RuntimeInSeconds": 3.866,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e3 * e4",
+          "e0": {
+            "OutputColumnName": "rating",
+            "InputColumnName": "rating",
+            "AddKeyValueAnnotationsAsText": false
+          },
+          "e1": {
+            "OutputColumnName": "movieId",
+            "InputColumnName": "movieId",
+            "AddKeyValueAnnotationsAsText": false
+          },
+          "e2": {
+            "LabelColumnName": "userId",
+            "MatrixColumnIndexColumnName": "movieId",
+            "MatrixRowIndexColumnName": "rating",
+            "ApproximationRank": 10,
+            "LearningRate": 0.1485777367116545,
+            "NumberOfIterations": 570,
+            "Quiet": true
+          },
+          "e3": {
+            "OutputColumnName": "movieId",
+            "InputColumnName": "movieId"
+          },
+          "e4": {
+            "OutputColumnName": "rating",
+            "InputColumnName": "rating"
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "MatrixFactorization",
+        "Score": -3.6182750047560752,
+        "RuntimeInSeconds": 1.766,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e3 * e4",
+          "e0": {
+            "OutputColumnName": "rating",
+            "InputColumnName": "rating",
+            "AddKeyValueAnnotationsAsText": false
+          },
+          "e1": {
+            "OutputColumnName": "movieId",
+            "InputColumnName": "movieId",
+            "AddKeyValueAnnotationsAsText": false
+          },
+          "e2": {
+            "LabelColumnName": "userId",
+            "MatrixColumnIndexColumnName": "movieId",
+            "MatrixRowIndexColumnName": "rating",
+            "ApproximationRank": 23,
+            "LearningRate": 0.5437053375408073,
+            "NumberOfIterations": 285,
+            "Quiet": true
+          },
+          "e3": {
+            "OutputColumnName": "movieId",
+            "InputColumnName": "movieId"
+          },
+          "e4": {
+            "OutputColumnName": "rating",
+            "InputColumnName": "rating"
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "MatrixFactorization",
+        "Score": -3.8178068627215822,
+        "RuntimeInSeconds": 7.675,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e2 * e3 * e4",
+          "e0": {
+            "OutputColumnName": "rating",
+            "InputColumnName": "rating",
+            "AddKeyValueAnnotationsAsText": false
+          },
+          "e1": {
+            "OutputColumnName": "movieId",
+            "InputColumnName": "movieId",
+            "AddKeyValueAnnotationsAsText": false
+          },
+          "e2": {
+            "LabelColumnName": "userId",
+            "MatrixColumnIndexColumnName": "movieId",
+            "MatrixRowIndexColumnName": "rating",
+            "ApproximationRank": 34,
+            "LearningRate": 0.0064461075163365182,
+            "NumberOfIterations": 1237,
+            "Quiet": true
+          },
+          "e3": {
+            "OutputColumnName": "movieId",
+            "InputColumnName": "movieId"
+          },
+          "e4": {
+            "OutputColumnName": "rating",
+            "InputColumnName": "rating"
+          }
+        }
+      }
+    ],
+    "Estimators": {
+      "e0": "MapValueToKey",
+      "e1": "MapValueToKey",
+      "e2": "MatrixFactorization",
+      "e3": "MapKeyToValue",
+      "e4": "MapKeyToValue"
+    },
+    "Schema": "e0 * e1 * e2 * e3 * e4",
+    "MetricName": "RSquared",
+    "ModelFilePath": "C:\\Users\\Stefan\\source\\repos\\Danci_Stefan_Lab8\\MovieRecommenderGrpcService\\MLModels\\MovieRecommenderModel.mlnet"
+  },
+  "Type": "TrainingConfig",
+  "Version": 5,
+  "TrainingOption": {
+    "Version": 2,
+    "Subsampling": false,
+    "Type": "RecommendationTrainingOption",
+    "TrainingTime": 10,
+    "LabelColumn": "userId",
+    "UserIdColumn": "movieId",
+    "ItemIdColumn": "rating",
+    "ValidationOption": {
+      "Version": 0,
+      "Type": "TrainValidateSplitValidationOption",
+      "SplitRatio": 0.2
+    }
+  }
+}
